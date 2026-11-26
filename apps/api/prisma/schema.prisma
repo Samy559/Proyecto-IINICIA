@@ -8,11 +8,13 @@ datasource db {
 }
 
 enum Role {
+  ESTUDIANTE
+  DOCENTE
+  ADMIN
   SUPERADMIN
   ADMIN_ACADEMICO
   COORDINADOR
   PROFESOR
-  ESTUDIANTE
   ASPIRANTE
 }
 
@@ -22,7 +24,8 @@ model User {
   passwordHash String
   firstName    String
   lastName     String
-  role         Role     @default(ASPIRANTE)
+  phone        String?
+  role         Role     @default(ESTUDIANTE)
   moodleUserId Int?     @unique
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

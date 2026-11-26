@@ -18,4 +18,3 @@ export class AppController {
     return { status: 'ok', service: 'Backend IINICIA API', port: 4000 };
   }
 }
-
